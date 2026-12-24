@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#4a0e13" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><text y='50' font-size='48'>🎄</text></svg>" />
+  <title>Merry Christmas, Mimi ❤️</title>
+  <meta name="description" content="A little Christmas surprise made just for Mimi, from Chris." />
+
+  <!-- Open Graph for WhatsApp & iMessage link previews -->
+  <meta property="og:title" content="Merry Christmas, Mimi ❤️" />
+  <meta property="og:description" content="A little Christmas surprise made just for you..." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="assets/characters/frame-smile.png" />
+
+  <!-- Typography: Elegant Serif + Handwritten Script -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Great+Vibes&family=Lora:ital,wght@0,400;0,500;1,400&family=Silkscreen:wght@400;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Modular Stylesheets -->
+  <link rel="stylesheet" href="css/tokens.css?v=8" />
+  <link rel="stylesheet" href="css/base.css?v=8" />
+  <link rel="stylesheet" href="css/opening.css?v=8" />
+  <link rel="stylesheet" href="css/scene.css?v=8" />
+  <link rel="stylesheet" href="css/letter.css?v=8" />
+  <link rel="stylesheet" href="css/player.css?v=8" />
+</head>
+<body class="is-locked">
+  <!-- Ambient Snow & Twinkling Stars Canvas -->
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+
+  <!-- ====================================================================== -->
+  <!-- 1 & 2. OPENING CHRISTMAS GREETING + GIFT UNFOLD REVEAL                 -->
+  <!-- ====================================================================== -->
+  <section id="opening-screen" class="opening-screen" aria-label="Christmas Greeting">
+    <!-- Decorative String Fairy Lights -->
+    <div class="fairy-lights fairy-lights--opening" aria-hidden="true">
+      <svg class="fairy-wire" viewBox="0 0 1200 72" preserveAspectRatio="none">
+        <path d="M0,12 Q150,62 300,24 T600,26 T900,24 T1200,16" fill="none" stroke="rgba(216,178,110,0.45)" stroke-width="2" />
+      </svg>
+      <div class="fairy-bulbs">
+        <span class="bulb bulb--gold"></span>
+        <span class="bulb bulb--warm"></span>
+        <span class="bulb bulb--red"></span>
+        <span class="bulb bulb--gold"></span>
+        <span class="bulb bulb--green"></span>
+        <span class="bulb bulb--warm"></span>
+        <span class="bulb bulb--red"></span>
+        <span class="bulb bulb--gold"></span>
+        <span class="bulb bulb--warm"></span>
+      </div>
+    </div>
+
+    <!-- Subtle Corner Tartan & Ornaments -->
+    <div class="opening-tartan opening-tartan--tl" aria-hidden="true"></div>
+    <div class="opening-tartan opening-tartan--br" aria-hidden="true"></div>
+
+    <!-- Floating Decorative Ornaments & Stars -->
+    <div class="opening-ornaments" aria-hidden="true">
+      <span class="hanging-ornament hanging-ornament--left">
+        <span class="ornament-string"></span>
+        <span class="ornament-ball ornament-ball--gold"></span>
+      </span>
+      <span class="hanging-ornament hanging-ornament--right">
+        <span class="ornament-string"></span>
+        <span class="ornament-ball ornament-ball--crimson"></span>
+      </span>
+      <span class="twinkle-star" style="top:18%;left:14%;animation-delay:0s;">✦</span>
+      <span class="twinkle-star" style="top:24%;right:16%;animation-delay:1.1s;">✦</span>
+      <span class="twinkle-star" style="bottom:20%;left:18%;animation-delay:2.2s;">✧</span>
+      <span class="twinkle-star" style="bottom:26%;right:12%;animation-delay:0.6s;">✦</span>
+    </div>
+
+    <!-- Unfolding Gift Flaps (animate open when button is tapped) -->
+    <div class="reveal-flap reveal-flap--left" aria-hidden="true">
+      <div class="reveal-ribbon-v"></div>
+    </div>
+    <div class="reveal-flap reveal-flap--right" aria-hidden="true">
+      <div class="reveal-ribbon-v"></div>
+    </div>
+
+    <!-- Lace-Bordered Vintage Christmas Stationery Card -->
+    <div class="opening-card-wrap">
+      <div class="opening-card">
+        <!-- Festive Satin Bow (top right corner, inspired by vintage stationery) -->
+        <svg class="opening-bow" viewBox="0 0 120 96" aria-hidden="true">
+          <defs>
+            <linearGradient id="bowGreen" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#3c5838"/>
+              <stop offset="100%" stop-color="#223621"/>
+            </linearGradient>
+            <linearGradient id="bowRed" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#c93038"/>
+              <stop offset="100%" stop-color="#7c181e"/>
+            </linearGradient>
+          </defs>
+          <!-- Ribbon tails -->
+          <path d="M56 48 C46 66 36 80 26 90 L38 86 L44 92 C52 78 58 64 62 50 Z" fill="url(#bowGreen)" stroke="#d8b26e" stroke-width="1.2"/>
+          <path d="M64 48 C76 64 88 78 100 88 L88 86 L82 92 C72 78 65 64 60 50 Z" fill="url(#bowRed)" stroke="#d8b26e" stroke-width="1.2"/>
+          <!-- Left loop -->
+          <path d="M58 44 C36 18 8 22 14 44 C18 58 42 54 58 46 Z" fill="url(#bowGreen)" stroke="#d8b26e" stroke-width="1.5"/>
+          <path d="M55 44 C38 28 20 30 23 43 C26 50 42 49 55 45 Z" fill="url(#bowRed)" opacity="0.88"/>
+          <!-- Right loop -->
+          <path d="M62 44 C84 18 112 22 106 44 C102 58 78 54 62 46 Z" fill="url(#bowRed)" stroke="#d8b26e" stroke-width="1.5"/>
+          <path d="M65 44 C82 28 100 30 97 43 C94 50 78 49 65 45 Z" fill="url(#bowGreen)" opacity="0.85"/>
+          <!-- Center knot & holly berries -->
+          <ellipse cx="60" cy="45" rx="9" ry="8" fill="#8f1c22" stroke="#e4c17a" stroke-width="1.4"/>
+          <circle cx="57" cy="44" r="2.2" fill="#f5d99b"/>
+          <circle cx="63" cy="45" r="2" fill="#f5d99b"/>
+        </svg>
+
+        <div class="opening-card__inner">
+          <p class="opening-eyebrow" id="opening-eyebrow">December 25th, 2026 • Handcrafted for You</p>
+
+          <div class="opening-crest" aria-hidden="true">
+            <span class="crest-line"></span>
+            <span class="crest-star">✦</span>
+            <span class="crest-line"></span>
+          </div>
+
+          <h1 class="opening-headline" id="opening-headline">Merry Christmas, Amanda ❤️</h1>
+          <p class="opening-subtitle" id="opening-subtitle">A little something made just for you...</p>
+
+          <button type="button" class="open-btn" id="open-surprise-btn">
+            <span class="open-btn__seal" aria-hidden="true">✦</span>
+            <span class="open-btn__text" id="opening-btn-label">Open Your Christmas Surprise</span>
+          </button>
+
+          <p class="opening-sound-hint">
+            <span aria-hidden="true">♪</span> Best experienced with sound on
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================================== -->
+  <!-- MAIN EXPERIENCE (Unveiled smoothly after tapping the opening button)   -->
+  <!-- ====================================================================== -->
+  <main id="experience" class="experience" aria-hidden="true">
+
+    <!-- ==================================================================== -->
+    <!-- 3. MIMI & CHRIS — COZY CHRISTMAS LIVING ROOM (MAIN ATTRACTION)       -->
+    <!-- ==================================================================== -->
+    <section id="scene-section" class="section scene-section" aria-label="Mimi and Chris Christmas Scene">
+      <div class="container">
+        <header class="section-header reveal-on-scroll">
+          <p class="section-eyebrow">Stepping Inside</p>
+          <h2 class="section-title">A Cozy Christmas Night</h2>
+          <p class="section-subtitle">Tap on Chris &amp; Mimi or just open the presents by the fire.</p>
+        </header>
+
+        <!-- Cozy Christmas Living Room Stage -->
+        <div class="room-frame reveal-on-scroll">
+          <!-- Fairy lights across top of room frame -->
+          <div class="room-lights" aria-hidden="true">
+            <span class="r-bulb r-bulb--gold"></span>
+            <span class="r-bulb r-bulb--red"></span>
+            <span class="r-bulb r-bulb--warm"></span>
+            <span class="r-bulb r-bulb--green"></span>
+            <span class="r-bulb r-bulb--gold"></span>
+            <span class="r-bulb r-bulb--red"></span>
+            <span class="r-bulb r-bulb--warm"></span>
+            <span class="r-bulb r-bulb--gold"></span>
+            <span class="r-bulb r-bulb--green"></span>
+          </div>
+
+          <div class="living-room" id="living-room">
+            <!-- Wallpaper & Wainscoting -->
+            <div class="room-wall" aria-hidden="true"></div>
+            <div class="room-wainscot" aria-hidden="true"></div>
+            <div class="room-floor" aria-hidden="true"></div>
+
+            <!-- Left: Frosty Window with Falling Snow & Night Sky -->
+            <div class="room-window" aria-label="Snowy night outside the window">
+              <div class="window-sky">
+                <span class="win-moon"></span>
+                <span class="win-star" style="top:18%;left:22%"></span>
+                <span class="win-star" style="top:32%;left:72%;animation-delay:0.8s"></span>
+                <span class="win-star" style="top:14%;left:54%;animation-delay:1.5s"></span>
+                <span class="win-snow win-snow--1"></span>
+                <span class="win-snow win-snow--2"></span>
+                <span class="win-snow win-snow--3"></span>
+                <span class="win-snow win-snow--4"></span>
+                <span class="win-snow win-snow--5"></span>
+                <div class="window-hills"></div>
+              </div>
+              <div class="window-mullion-v"></div>
+              <div class="window-mullion-h"></div>
+              <div class="window-sill"></div>
+            </div>
+
+            <!-- Right: Pixel-Art Brick Chimney & Cozy Christmas Fireplace -->
+            <div class="room-fireplace">
+              <!-- Brick Chimney Breast rising to the ceiling -->
+              <div class="chimney-breast" aria-hidden="true">
+                <div class="mantle-wreath">
+                  <span class="wreath-bow"></span>
+                </div>
+              </div>
+
+              <!-- Mantlepiece Decor (Candles & Candy Canes — no stockings) -->
+              <div class="mantle-decor" aria-hidden="true">
+                <div class="mantle-candycane mantle-candycane--l"></div>
+                <div class="mantle-candle mantle-candle--1"><span class="candle-flame"></span></div>
+                <div class="mantle-candle mantle-candle--2"><span class="candle-flame"></span></div>
+                <div class="mantle-candycane mantle-candycane--r"></div>
+              </div>
+
+              <div class="mantle-shelf">
+                <div class="mantle-garland" aria-hidden="true"></div>
+              </div>
+
+              <div class="fireplace-body">
+                <div class="fireplace-lintel" aria-hidden="true"></div>
+                <button type="button" class="firebox" id="firebox-btn" aria-label="Toggle extra fireplace glow">
+                  <span class="fire-glow"></span>
+                  <span class="pixel-flame" id="pixel-flame" aria-hidden="true"></span>
+                  <span class="ember ember--1"></span>
+                  <span class="ember ember--2"></span>
+                  <span class="ember ember--3"></span>
+                  <span class="fire-logs"></span>
+                </button>
+              </div>
+              <div class="fireplace-hearth"></div>
+            </div>
+
+            <!-- Cozy Woven Rug -->
+            <div class="cozy-rug" aria-hidden="true">
+              <div class="cozy-rug__inner"></div>
+            </div>
+
+            <!-- MIMI & CHRIS PIXEL-ART CENTERPIECE -->
+            <div class="characters-stage" id="characters-stage">
+              <div class="character-speech" id="character-speech" role="status" aria-live="polite"></div>
+              <button
+                type="button"
+                class="characters-btn"
+                id="characters-btn"
+                aria-label="Tap Mimi and Chris for a Christmas surprise"
+              >
+                <div class="characters-glow" aria-hidden="true"></div>
+                <div class="characters-sprite-wrap" id="characters-sprite-wrap">
+                  <!-- Rendered dynamically by js/characters.js from config.js -->
+                </div>
+              </button>
+              <div class="pixel-hearts-layer" id="pixel-hearts-layer" aria-hidden="true"></div>
+            </div>
+
+            <!-- Interactive Wrapped Christmas Presents -->
+            <div class="presents-row" id="presents-row" aria-label="Interactive Christmas Presents">
+              <!-- Rendered dynamically by js/scene.js from config.js -->
+            </div>
+          </div>
+
+          <!-- Interactive Gift Note / Pixel Coupon Reveal Drawer -->
+          <div class="gift-note-card" id="gift-note-card" hidden aria-live="polite">
+            <div class="gift-note-card__inner" id="gift-note-standard">
+              <span class="gift-note-badge" id="gift-note-badge">Gift</span>
+              <h3 class="gift-note-title" id="gift-note-title"></h3>
+              <p class="gift-note-message" id="gift-note-message"></p>
+              <button type="button" class="gift-note-close" id="gift-note-close" aria-label="Close gift note">
+                Close ✕
+              </button>
+            </div>
+
+            <!-- Gift #3 Interactive Pixel Date Coupon -->
+            <div class="pixel-coupon-wrap" id="pixel-coupon-wrap" hidden>
+              <button
+                type="button"
+                class="pixel-coupon"
+                id="pixel-coupon-btn"
+                aria-label="Christmas Date Coupon — tap to flip"
+                aria-pressed="false"
+              >
+                <span class="pixel-coupon__inner">
+                  <!-- Front Face -->
+                  <span class="pixel-coupon__face pixel-coupon__face--front">
+                    <span class="pixel-coupon__stub" aria-hidden="true">MIMI</span>
+                    <span class="pixel-coupon__body">
+                      <span class="pixel-coupon__title" id="coupon-front-title">Christmas Date Coupon</span>
+                      <span class="pixel-coupon__dots" aria-hidden="true"></span>
+                      <span class="pixel-coupon__sub" id="coupon-front-hint">▪ TAP TO FLIP ▪</span>
+                    </span>
+                  </span>
+
+                  <!-- Back Face -->
+                  <span class="pixel-coupon__face pixel-coupon__face--back">
+                    <span class="pixel-coupon__stub" aria-hidden="true">XMAS</span>
+                    <span class="pixel-coupon__body">
+                      <span class="pixel-coupon__message" id="coupon-back-message">
+                        One date night where you get spoiled and pampered
+                      </span>
+                      <span class="pixel-coupon__dots" aria-hidden="true"></span>
+                      <span class="pixel-coupon__sub" id="coupon-back-note">▪ Redeemable once ▪</span>
+                    </span>
+                  </span>
+                </span>
+              </button>
+              <button type="button" class="gift-note-close pixel-coupon-close" id="coupon-close" aria-label="Close Christmas Date Coupon">
+                Close ✕
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Candy-Cane Vintage Divider -->
+    <div class="candy-divider" aria-hidden="true"></div>
+
+    <!-- ==================================================================== -->
+    <!-- 4. PERSONAL CHRISTMAS LETTER                                         -->
+    <!-- ==================================================================== -->
+    <section id="letter-section" class="section letter-section" aria-label="Personal Christmas Letter">
+      <div class="container container--narrow">
+        <header class="section-header reveal-on-scroll">
+          <p class="section-eyebrow">From My Heart to Yours</p>
+          <h2 class="section-title" id="letter-title">A Little Christmas Note For You ❤️</h2>
+        </header>
+
+        <article class="letter-paper reveal-on-scroll" id="letter-paper">
+          <!-- Decorative Red Ribbon & Wax Seal -->
+          <div class="letter-ribbon" aria-hidden="true"></div>
+          <div class="letter-seal" aria-hidden="true">A &amp; C</div>
+
+          <!-- Corner Botanical / Star Ornaments -->
+          <span class="letter-corner letter-corner--tl" aria-hidden="true">✦</span>
+          <span class="letter-corner letter-corner--tr" aria-hidden="true">✦</span>
+          <span class="letter-corner letter-corner--bl" aria-hidden="true">✦</span>
+          <span class="letter-corner letter-corner--br" aria-hidden="true">✦</span>
+
+          <div class="letter-frame">
+            <p class="letter-date" id="letter-date">December 25th, 2026</p>
+            <p class="letter-salutation" id="letter-salutation">Dear Amanda,</p>
+
+            <div class="letter-body" id="letter-body" aria-live="polite">
+              <!-- Typed / revealed paragraphs populated by js/letter.js -->
+            </div>
+
+            <div class="letter-closing" id="letter-closing">
+              <p class="letter-signoff" id="letter-signoff">Forever yours,</p>
+              <p class="letter-signature" id="letter-signature">Chris ❤️</p>
+            </div>
+
+            <div class="letter-controls" id="letter-controls">
+              <button type="button" class="letter-btn" id="letter-skip-btn">Show full letter</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================================================================== -->
+    <!-- 5. FINAL CHRISTMAS GREETING                                          -->
+    <!-- ==================================================================== -->
+    <section id="finale-section" class="section finale-section" aria-label="Closing Christmas Greeting">
+      <div class="container container--narrow">
+        <div class="finale-card reveal-on-scroll">
+          <div class="finale-cameo">
+            <img
+              id="finale-cameo-img"
+              src="assets/characters/frame-wink.png"
+              alt="Mimi and Chris smiling in Santa hats"
+              class="pixel-art finale-cameo__img"
+              loading="lazy"
+            />
+          </div>
+
+          <p class="finale-eyebrow" id="finale-eyebrow">Until next Christmas, and every one after</p>
+          <h2 class="finale-headline" id="finale-headline">Merry Christmas, Mimi ❤️</h2>
+          <p class="finale-closing" id="finale-closing">With love, Chris.</p>
+
+          <div class="finale-divider" aria-hidden="true">
+            <span></span><span>✦</span><span></span>
+          </div>
+
+          <button type="button" class="replay-btn" id="replay-experience-btn">
+            <span aria-hidden="true">↺</span>
+            <span id="finale-replay-label">Relive the surprise</span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ====================================================================== -->
+  <!-- PERSISTENT FLOATING CHRISTMAS MUSIC PLAYER                             -->
+  <!-- ====================================================================== -->
+  <aside id="music-player" class="music-player" aria-label="Christmas Soundtrack Player" hidden>
+    <div class="player-pill">
+      <!-- Spinning Peppermint-Swirl Vinyl Record -->
+      <button type="button" class="player-vinyl-btn" id="player-toggle-btn" aria-label="Play or pause music">
+        <span class="peppermint-vinyl" id="peppermint-vinyl" aria-hidden="true">
+          <span class="vinyl-center"></span>
+        </span>
+        <span class="player-play-icon" id="player-play-icon" aria-hidden="true">❚❚</span>
+      </button>
+
+      <!-- Track Metadata + Subtle Visualizer -->
+      <div class="player-info">
+        <div class="player-title-row">
+          <span class="player-title" id="player-title">All I Want for Christmas Is You</span>
+          <span class="player-eq" id="player-eq" aria-hidden="true">
+            <i></i><i></i><i></i>
+          </span>
+        </div>
+        <span class="player-artist" id="player-artist">DJ Chris x Mimi</span>
+      </div>
+    </div>
+
+    <!-- Real HTML5 Audio element (hydrated from config.js when MP3 is set) -->
+    <audio id="bg-audio" preload="auto" playsinline></audio>
+  </aside>
+
+  <!-- Main Application Entrypoint -->
+  <script type="module" src="js/main.js?v=8"></script>
+</body>
+</html>

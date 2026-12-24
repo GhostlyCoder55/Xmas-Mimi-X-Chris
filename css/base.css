@@ -1,0 +1,211 @@
+/* ==========================================================================
+   Base Styles, Typography, Ambient Snow & Accessibility
+   ========================================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  background-color: var(--burgundy-deep);
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  color: var(--ink-light);
+  background-color: var(--burgundy);
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+body.is-locked {
+  overflow: hidden;
+  height: 100dvh;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--gold-light);
+  outline-offset: 3px;
+}
+
+.pixel-art {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+/* Ambient Snow Canvas */
+#snow-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 40;
+}
+
+/* Layout Helpers */
+.container {
+  width: 100%;
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.container--narrow {
+  max-width: 720px;
+}
+
+.section {
+  position: relative;
+  padding: 72px 0 84px;
+}
+
+/* Section Headers */
+.section-header {
+  text-align: center;
+  margin-bottom: 36px;
+}
+
+.section-eyebrow {
+  margin: 0 0 8px;
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+}
+
+.section-title {
+  margin: 0 0 10px;
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 6vw, 3.1rem);
+  font-weight: 600;
+  line-height: 1.12;
+  color: var(--ivory);
+}
+
+.section-subtitle {
+  margin: 0 auto;
+  max-width: 460px;
+  font-size: 0.96rem;
+  color: var(--ink-light-soft);
+}
+
+.section-header--dark .section-eyebrow {
+  color: var(--cranberry);
+}
+
+.section-header--dark .section-title {
+  color: var(--ink-dark);
+}
+
+.section-header--dark .section-subtitle {
+  color: var(--ink-muted);
+}
+
+/* Candy-Cane Vintage Ribbon Divider */
+.candy-divider {
+  height: 12px;
+  width: 100%;
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--candy-red) 0 14px,
+    var(--candy-white) 14px 28px,
+    var(--forest) 28px 34px,
+    var(--candy-white) 34px 48px
+  );
+  box-shadow: inset 0 2px 3px rgba(0, 0, 0, 0.2), inset 0 -2px 3px rgba(0, 0, 0, 0.2);
+}
+
+/* Experience Container Reveal */
+.experience {
+  opacity: 0;
+  transition: opacity 0.9s var(--ease-out);
+}
+
+.experience.is-visible {
+  opacity: 1;
+}
+
+/* Scroll-triggered Reveal */
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.75s var(--ease-out), transform 0.75s var(--ease-out);
+}
+
+.reveal-on-scroll.is-inview {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Twinkle Stars */
+.twinkle-star {
+  position: absolute;
+  color: var(--gold-light);
+  font-size: 1rem;
+  opacity: 0.7;
+  animation: twinkle 3.2s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.25; transform: scale(0.85); }
+  50% { opacity: 1; transform: scale(1.2); }
+}
+
+/* Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .reveal-on-scroll {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: 0 14px;
+  }
+  .section {
+    padding: 52px 0 64px;
+  }
+  .section-header {
+    margin-bottom: 24px;
+  }
+}
+
+@media (min-width: 768px) {
+  .section {
+    padding: 96px 0 108px;
+  }
+}

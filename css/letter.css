@@ -1,0 +1,292 @@
+/* ==========================================================================
+   Personal Christmas Letter Stationery & Final Christmas Greeting
+   ========================================================================== */
+.letter-section {
+  background:
+    radial-gradient(circle at 50% 18%, rgba(46, 68, 48, 0.45), transparent 60%),
+    linear-gradient(180deg, var(--forest-deep) 0%, #223524 55%, var(--burgundy-deep) 100%);
+}
+
+.letter-paper {
+  position: relative;
+  background-color: var(--ivory);
+  background-image:
+    radial-gradient(circle at 50% 0%, rgba(243, 217, 155, 0.22), transparent 55%),
+    repeating-linear-gradient(
+      180deg,
+      transparent 0 33px,
+      rgba(166, 124, 55, 0.08) 33px 34px
+    );
+  color: var(--ink-dark);
+  border-radius: 10px;
+  padding: 20px;
+  box-shadow:
+    0 24px 60px rgba(10, 14, 10, 0.48),
+    inset 0 0 40px rgba(214, 174, 101, 0.14);
+}
+
+/* Red Satin Ribbon along top edge */
+.letter-ribbon {
+  position: absolute;
+  top: 0;
+  left: 36px;
+  width: 24px;
+  height: 54px;
+  background: linear-gradient(180deg, #b8232c, #82151c);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 80%, 0 100%);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.22);
+}
+
+/* Wax Seal Badge */
+.letter-seal {
+  position: absolute;
+  top: -18px;
+  right: 26px;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #d43841, #84161d 68%, #5e0d12);
+  border: 2px solid rgba(243, 217, 155, 0.65);
+  color: var(--gold-light);
+  font-family: var(--font-serif);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 6px 14px rgba(45, 10, 12, 0.35);
+}
+
+.letter-corner {
+  position: absolute;
+  color: var(--gold-dark);
+  font-size: 0.85rem;
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+.letter-corner--tl { top: 28px; left: 28px; }
+.letter-corner--tr { top: 28px; right: 28px; }
+.letter-corner--bl { bottom: 28px; left: 28px; }
+.letter-corner--br { bottom: 28px; right: 28px; }
+
+.letter-frame {
+  border: 1.5px solid rgba(166, 124, 55, 0.45);
+  border-radius: 6px;
+  padding: 40px 26px 32px;
+}
+
+.letter-date {
+  margin: 0 0 14px;
+  text-align: right;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.96rem;
+  color: var(--ink-muted);
+}
+
+.letter-salutation {
+  margin: 0 0 18px;
+  font-family: var(--font-hand);
+  font-size: clamp(1.7rem, 5vw, 2.05rem);
+  font-weight: 700;
+  color: var(--burgundy);
+}
+
+.letter-body {
+  min-height: 150px;
+}
+
+.letter-paragraph {
+  margin: 0 0 18px;
+  font-family: var(--font-hand);
+  font-size: clamp(1.38rem, 4.4vw, 1.62rem);
+  line-height: 1.48;
+  color: var(--ink-dark);
+}
+
+.letter-cursor {
+  display: inline-block;
+  width: 2px;
+  height: 1.1em;
+  background: var(--cranberry);
+  vertical-align: -2px;
+  margin-left: 2px;
+  animation: blinkCursor 0.85s step-end infinite;
+}
+
+@keyframes blinkCursor {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.letter-closing {
+  margin-top: 26px;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.7s var(--ease-out), transform 0.7s var(--ease-out);
+}
+
+.letter-closing.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.letter-signoff {
+  margin: 0 0 4px;
+  font-family: var(--font-hand);
+  font-size: 1.45rem;
+  color: var(--ink-muted);
+}
+
+.letter-signature {
+  margin: 0;
+  font-family: var(--font-script);
+  font-size: clamp(2.2rem, 7vw, 2.8rem);
+  color: var(--burgundy);
+  line-height: 1.15;
+}
+
+.letter-controls {
+  margin-top: 22px;
+  padding-top: 14px;
+  border-top: 1px dashed rgba(166, 124, 55, 0.35);
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.letter-controls[hidden] {
+  display: none;
+}
+
+.letter-btn {
+  min-height: 40px;
+  padding: 8px 18px;
+  border-radius: 999px;
+  font-size: 0.86rem;
+  color: var(--burgundy);
+  background: rgba(93, 20, 26, 0.08);
+  border: 1px solid rgba(93, 20, 26, 0.18);
+  transition: background 0.2s ease;
+}
+
+.letter-btn:hover {
+  background: rgba(93, 20, 26, 0.16);
+}
+
+/* ==========================================================================
+   6. Final Christmas Greeting
+   ========================================================================== */
+.finale-section {
+  background:
+    radial-gradient(circle at 50% 45%, rgba(125, 29, 36, 0.62) 0%, rgba(67, 13, 18, 0.98) 70%);
+  padding-bottom: 120px;
+  text-align: center;
+}
+
+.finale-card {
+  padding: 44px 24px;
+  border-radius: var(--radius-lg);
+  border: 1.5px solid rgba(214, 174, 101, 0.4);
+  background: rgba(48, 10, 14, 0.45);
+  box-shadow: var(--shadow-soft);
+}
+
+.finale-cameo {
+  width: 136px;
+  height: 136px;
+  margin: 0 auto 22px;
+  border-radius: 50%;
+  padding: 10px;
+  background: radial-gradient(circle, rgba(251, 246, 236, 0.18), rgba(67, 13, 18, 0.6));
+  border: 2px solid var(--gold);
+  box-shadow: 0 0 28px rgba(214, 174, 101, 0.28);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.finale-cameo__img {
+  width: 112px;
+  height: auto;
+  transform: translateY(6px);
+}
+
+.finale-eyebrow {
+  margin: 0 0 10px;
+  font-size: 0.78rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+}
+
+.finale-headline {
+  margin: 0 0 10px;
+  font-family: var(--font-serif);
+  font-size: clamp(2.2rem, 7.5vw, 3.4rem);
+  font-weight: 700;
+  line-height: 1.12;
+  color: var(--ivory);
+}
+
+.finale-closing {
+  margin: 0;
+  font-family: var(--font-script);
+  font-size: clamp(2rem, 6.5vw, 2.75rem);
+  color: var(--gold-light);
+}
+
+.finale-divider {
+  margin: 26px auto 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: var(--gold);
+}
+
+.finale-divider span:first-child,
+.finale-divider span:last-child {
+  width: 56px;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--gold), transparent);
+}
+
+.replay-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border-radius: 999px;
+  border: 1px solid rgba(214, 174, 101, 0.5);
+  color: var(--ivory);
+  font-size: 0.88rem;
+  background: rgba(251, 246, 236, 0.08);
+  transition: background 0.25s ease, transform 0.25s ease;
+}
+
+.replay-btn:hover {
+  background: rgba(251, 246, 236, 0.16);
+  transform: translateY(-2px);
+}
+
+@media (max-width: 520px) {
+  .letter-paper {
+    padding: 14px;
+  }
+  .letter-frame {
+    padding: 36px 18px 26px;
+  }
+  .letter-ribbon {
+    left: 22px;
+    width: 20px;
+    height: 44px;
+  }
+  .letter-seal {
+    width: 44px;
+    height: 44px;
+    right: 16px;
+    font-size: 0.7rem;
+  }
+}

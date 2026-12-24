@@ -1,0 +1,1022 @@
+/* ==========================================================================
+   Mimi & Chris — Cozy Christmas Living Room Scene (Main Attraction)
+   ========================================================================== */
+.scene-section {
+  background:
+    radial-gradient(circle at 50% 24%, rgba(125, 29, 36, 0.5) 0%, transparent 62%),
+    linear-gradient(180deg, var(--burgundy-deep) 0%, var(--burgundy) 55%, #4b1015 100%);
+  padding-top: 64px;
+}
+
+.room-frame {
+  position: relative;
+  max-width: 820px;
+  margin: 0 auto;
+  border-radius: var(--radius-lg);
+  padding: 12px;
+  background: linear-gradient(145deg, #3e1f19, #24100d);
+  border: 2px solid rgba(214, 174, 101, 0.45);
+  box-shadow: var(--shadow-card);
+}
+
+/* Top Fairy Lights along the room frame */
+.room-lights {
+  position: absolute;
+  top: 6px;
+  left: 24px;
+  right: 24px;
+  display: flex;
+  justify-content: space-between;
+  z-index: 15;
+  pointer-events: none;
+}
+
+.r-bulb {
+  width: 9px;
+  height: 12px;
+  border-radius: 50%;
+  animation: bulbGlow 2.6s ease-in-out infinite;
+}
+
+.r-bulb--gold { background: #ffe08a; box-shadow: 0 0 10px 3px rgba(255, 224, 138, 0.75); }
+.r-bulb--warm { background: #fff2c6; box-shadow: 0 0 11px 3px rgba(255, 242, 198, 0.8); animation-delay: 0.6s; }
+.r-bulb--red { background: #ff7a7a; box-shadow: 0 0 10px 3px rgba(235, 82, 82, 0.72); animation-delay: 1.2s; }
+.r-bulb--green { background: #85d499; box-shadow: 0 0 10px 3px rgba(133, 212, 153, 0.62); animation-delay: 1.7s; }
+
+/* The Living Room Stage */
+.living-room {
+  position: relative;
+  width: 100%;
+  min-height: 450px;
+  border-radius: 14px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  padding-bottom: 18px;
+  background: #4e181c;
+}
+
+.living-room.is-cozy-boost .fire-glow {
+  opacity: 1;
+  transform: scale(1.25);
+}
+
+/* Wallpaper, Wainscoting & Wooden Floor */
+.room-wall {
+  position: absolute;
+  inset: 0 0 32% 0;
+  background-color: #54191e;
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 232, 198, 0.04) 0 18px,
+      transparent 18px 36px
+    ),
+    radial-gradient(circle at 65% 75%, rgba(255, 168, 76, 0.24), transparent 58%);
+  z-index: 1;
+}
+
+.room-wainscot {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 24%;
+  height: 15%;
+  background: linear-gradient(180deg, #4b2a1e 0%, #3a1f16 100%);
+  border-top: 3px solid #6b412e;
+  border-bottom: 2px solid #26130d;
+  z-index: 1;
+}
+
+.room-floor {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 25%;
+  background-color: #361d14;
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      rgba(0, 0, 0, 0.22) 0 2px,
+      transparent 2px 22px
+    ),
+    radial-gradient(ellipse at 50% 0%, rgba(255, 175, 92, 0.22), transparent 65%);
+  z-index: 1;
+}
+
+/* ---------------- Frosty Snowy Window (Left) ---------------- */
+.room-window {
+  position: absolute;
+  top: 44px;
+  left: 5%;
+  width: clamp(92px, 21vw, 152px);
+  height: clamp(118px, 26vw, 176px);
+  border: 6px solid #593322;
+  border-radius: 6px 6px 2px 2px;
+  background: #142234;
+  box-shadow:
+    inset 0 0 18px rgba(170, 210, 255, 0.2),
+    0 6px 16px rgba(0, 0, 0, 0.35);
+  z-index: 2;
+}
+
+.window-sky {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: linear-gradient(180deg, #0d1828 0%, #1c324a 68%, #2e4a66 100%);
+}
+
+.win-moon {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #fff5d6;
+  box-shadow: 0 0 12px rgba(255, 245, 214, 0.75);
+}
+
+.win-star {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #fff;
+  animation: twinkle 2.8s ease-in-out infinite;
+}
+
+.win-snow {
+  position: absolute;
+  top: -8px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.85);
+  animation: windowSnowFall 4.8s linear infinite;
+}
+
+.win-snow--1 { left: 16%; animation-delay: 0s; }
+.win-snow--2 { left: 38%; animation-delay: 1.4s; width: 3px; height: 3px; }
+.win-snow--3 { left: 60%; animation-delay: 0.7s; }
+.win-snow--4 { left: 78%; animation-delay: 2.3s; width: 3px; height: 3px; }
+.win-snow--5 { left: 28%; animation-delay: 3.1s; }
+
+@keyframes windowSnowFall {
+  0% { transform: translateY(0) translateX(0); opacity: 0; }
+  15% { opacity: 0.9; }
+  85% { opacity: 0.8; }
+  100% { transform: translateY(150px) translateX(8px); opacity: 0; }
+}
+
+.window-hills {
+  position: absolute;
+  bottom: -10px;
+  left: -10%;
+  right: -10%;
+  height: 34px;
+  border-radius: 50% 50% 0 0;
+  background: linear-gradient(180deg, #e7eef5 0%, #c6d5e4 100%);
+}
+
+.window-mullion-v {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 4px;
+  transform: translateX(-50%);
+  background: #593322;
+}
+
+.window-mullion-h {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 52%;
+  height: 4px;
+  background: #593322;
+}
+
+.window-sill {
+  position: absolute;
+  left: -10px;
+  right: -10px;
+  bottom: -10px;
+  height: 9px;
+  border-radius: 3px;
+  background: linear-gradient(180deg, #754630, #4d2c1d);
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.35);
+}
+
+/* ---------------- Pixel-Art Brick Chimney & Fireplace (Right) ---------------- */
+.room-fireplace {
+  position: absolute;
+  right: 4%;
+  bottom: 22%;
+  width: clamp(138px, 31vw, 224px);
+  z-index: 2;
+}
+
+/* Pixel-art brick pattern shared by chimney breast & fireplace body */
+.chimney-breast {
+  position: relative;
+  margin: 0 auto;
+  width: 68%;
+  height: clamp(104px, 22vw, 152px);
+  background-color: #6d271f;
+  background-image:
+    linear-gradient(180deg, rgba(22, 8, 6, 0.45) 2px, transparent 2px),
+    linear-gradient(90deg, rgba(22, 8, 6, 0.42) 2px, transparent 2px),
+    linear-gradient(180deg, rgba(255, 195, 130, 0.08) 0 4px, transparent 4px);
+  background-size: 24px 12px;
+  border-left: 3px solid #3c1511;
+  border-right: 3px solid #3c1511;
+  box-shadow: inset 0 -18px 24px rgba(255, 148, 56, 0.14);
+}
+
+.mantle-wreath {
+  position: absolute;
+  bottom: 34px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 9px solid var(--forest);
+  box-shadow:
+    inset 0 0 0 2px #446644,
+    0 4px 10px rgba(0, 0, 0, 0.42);
+}
+
+.wreath-bow {
+  position: absolute;
+  bottom: -11px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 16px;
+  height: 10px;
+  border-radius: 3px;
+  background: var(--candy-red);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.35);
+}
+
+.mantle-decor {
+  position: relative;
+  margin-top: -32px;
+  height: 32px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: 0 14px;
+  z-index: 3;
+}
+
+.mantle-candle {
+  position: relative;
+  width: 10px;
+  height: 22px;
+  background: repeating-linear-gradient(
+    90deg,
+    #f0dfc0 0 4px,
+    #fffaf0 4px 10px
+  );
+  border: 1px solid #8a6a44;
+  border-bottom: none;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+
+.mantle-candle--2 {
+  height: 16px;
+}
+
+.candle-flame {
+  position: absolute;
+  top: -9px;
+  left: 50%;
+  width: 6px;
+  height: 8px;
+  transform: translateX(-50%);
+  background: #ffd35c;
+  box-shadow:
+    0 -2px 0 0 #ff7e29,
+    0 0 8px 2px rgba(255, 190, 74, 0.72);
+  animation: candlePixelFlicker 0.6s steps(2) infinite alternate;
+}
+
+@keyframes candlePixelFlicker {
+  0% { transform: translateX(-50%) scaleY(0.9); }
+  100% { transform: translateX(-50%) scaleY(1.1); }
+}
+
+.mantle-candycane {
+  width: 8px;
+  height: 22px;
+  border-radius: 4px 4px 0 0;
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--candy-red) 0 4px,
+    var(--candy-white) 4px 8px
+  );
+  transform: rotate(-10deg);
+}
+
+.mantle-candycane--r {
+  transform: rotate(10deg);
+}
+
+.mantle-shelf {
+  position: relative;
+  height: 16px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #865035 0 6px, #683b26 6px 12px, #472517 12px 16px);
+  border: 2px solid #2c150c;
+  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.42);
+  z-index: 4;
+}
+
+.mantle-garland {
+  position: absolute;
+  left: 6px;
+  right: 6px;
+  bottom: -7px;
+  height: 9px;
+  border-radius: 0 0 10px 10px;
+  background: repeating-linear-gradient(
+    90deg,
+    #253d26 0 10px,
+    #365537 10px 20px
+  );
+}
+
+.fireplace-body {
+  position: relative;
+  margin: 0 10px;
+  height: clamp(104px, 22vw, 136px);
+  background-color: #7c3024;
+  background-image:
+    linear-gradient(90deg, rgba(32, 11, 8, 0.48) 2px, transparent 2px),
+    linear-gradient(180deg, rgba(32, 11, 8, 0.48) 2px, transparent 2px),
+    linear-gradient(180deg, rgba(255, 195, 130, 0.08) 0 4px, transparent 4px);
+  background-size: 24px 12px;
+  border-left: 3px solid #3c1511;
+  border-right: 3px solid #3c1511;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0 14px;
+}
+
+/* Stepped pixel-art stone lintel above the firebox */
+.fireplace-lintel {
+  position: absolute;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 82%;
+  height: 12px;
+  background: repeating-linear-gradient(
+    90deg,
+    #58413a 0 18px,
+    #45312b 18px 20px
+  );
+  border: 2px solid #2b1815;
+  box-shadow: 0 3px 0 rgba(22, 8, 6, 0.45);
+  z-index: 3;
+}
+
+.firebox {
+  position: relative;
+  width: 76%;
+  height: 78%;
+  border-radius: 4px 4px 0 0;
+  background:
+    radial-gradient(circle at 50% 82%, rgba(255, 140, 40, 0.32), transparent 62%),
+    #181115;
+  overflow: hidden;
+  border: 4px solid #3a2623;
+  border-bottom: none;
+  padding: 0;
+  box-shadow: inset 0 6px 14px rgba(0, 0, 0, 0.7);
+}
+
+.fire-glow {
+  position: absolute;
+  inset: -14px;
+  background: radial-gradient(circle at 50% 82%, rgba(255, 152, 48, 0.62), transparent 68%);
+  opacity: 0.78;
+  transition: opacity 0.35s ease, transform 0.35s ease;
+  pointer-events: none;
+}
+
+/* 8-Frame Pixel-Art Chimney Flame Sprite */
+.pixel-flame {
+  position: absolute;
+  bottom: 9px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: clamp(58px, 13vw, 84px);
+  height: clamp(70px, 16vw, 102px);
+  background-image: url("../assets/scene/chimney-flames-sheet.png");
+  background-repeat: no-repeat;
+  background-size: 800% 100%;
+  background-position: 0% 0%;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  filter: drop-shadow(0 0 10px rgba(255, 145, 42, 0.65));
+  pointer-events: none;
+  z-index: 2;
+}
+
+.ember {
+  position: absolute;
+  bottom: 26px;
+  width: 3px;
+  height: 3px;
+  background: #ffd978;
+  animation: riseEmber 2.2s steps(6) infinite;
+  z-index: 3;
+}
+
+.ember--1 { left: 36%; animation-delay: 0s; }
+.ember--2 { left: 58%; animation-delay: 0.8s; }
+.ember--3 { left: 48%; animation-delay: 1.5s; }
+
+/* Pixel-art burning logs */
+.fire-logs {
+  position: absolute;
+  bottom: 2px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 62px;
+  height: 12px;
+  background:
+    linear-gradient(90deg, #3c1e12 0 18px, #ff7a1f 18px 26px, #4d2616 26px 42px, #ff9933 42px 48px, #3c1e12 48px 62px);
+  border: 2px solid #22100a;
+  box-shadow: 0 -2px 6px rgba(255, 122, 31, 0.45);
+  z-index: 3;
+}
+
+@keyframes riseEmber {
+  0% { transform: translateY(0); opacity: 0.95; }
+  100% { transform: translateY(-48px) translateX(6px); opacity: 0; }
+}
+
+.fireplace-hearth {
+  height: 14px;
+  margin: 0 2px;
+  border-radius: 2px;
+  background: repeating-linear-gradient(
+    90deg,
+    #664538 0 22px,
+    #4c3127 22px 24px
+  );
+  border: 2px solid #291610;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.42);
+}
+
+/* ---------------- Cozy Rug ---------------- */
+.cozy-rug {
+  position: absolute;
+  bottom: 4%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(86%, 560px);
+  height: 82px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, #7f2228 0%, #5b151a 68%, #3d0d11 100%);
+  border: 4px solid rgba(214, 174, 101, 0.55);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.4);
+  z-index: 2;
+}
+
+.cozy-rug__inner {
+  position: absolute;
+  inset: 10px 24px;
+  border-radius: 50%;
+  border: 2px dashed rgba(244, 234, 214, 0.42);
+}
+
+/* ---------------- MIMI & CHRIS PIXEL-ART CENTERPIECE ---------------- */
+.characters-stage {
+  position: relative;
+  z-index: 8;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 96px;
+  margin-bottom: 6px;
+}
+
+.character-speech {
+  min-height: 36px;
+  margin-bottom: 6px;
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: var(--ivory);
+  color: var(--burgundy);
+  font-family: var(--font-hand);
+  font-size: 1.18rem;
+  font-weight: 600;
+  box-shadow: 0 6px 18px rgba(24, 5, 7, 0.35);
+  border: 1.5px solid var(--gold);
+  opacity: 0;
+  transform: translateY(8px) scale(0.92);
+  transition: opacity 0.3s var(--ease-out), transform 0.3s var(--ease-spring);
+  pointer-events: none;
+}
+
+.character-speech.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.characters-btn {
+  position: relative;
+  padding: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  transition: transform 0.25s var(--ease-spring);
+}
+
+.characters-btn:hover {
+  transform: scale(1.03);
+}
+
+.characters-btn:active {
+  transform: scale(0.97);
+}
+
+.characters-glow {
+  position: absolute;
+  bottom: 8px;
+  width: 92%;
+  height: 55%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 214, 134, 0.34), transparent 72%);
+  filter: blur(12px);
+  pointer-events: none;
+}
+
+.characters-sprite-wrap {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 8px;
+  animation: gentleIdleBounce 3.6s ease-in-out infinite;
+}
+
+.characters-sprite-wrap.is-excited {
+  animation: happyHop 0.45s var(--ease-spring);
+}
+
+.character-img {
+  width: clamp(195px, 46vw, 275px);
+  height: auto;
+  filter: drop-shadow(0 12px 18px rgba(24, 5, 7, 0.55));
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.character-img--single {
+  width: clamp(115px, 28vw, 155px);
+}
+
+@keyframes gentleIdleBounce {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-4px); }
+}
+
+@keyframes happyHop {
+  0% { transform: translateY(0) scale(1); }
+  45% { transform: translateY(-12px) scale(1.04); }
+  100% { transform: translateY(0) scale(1); }
+}
+
+/* Floating Pixel Hearts on Tap */
+.pixel-hearts-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.floating-heart {
+  position: absolute;
+  left: 50%;
+  top: 28%;
+  font-size: 1.25rem;
+  color: #ff6b7a;
+  text-shadow: 0 2px 6px rgba(67, 13, 18, 0.5);
+  animation: floatHeartUp 1.35s var(--ease-out) forwards;
+}
+
+@keyframes floatHeartUp {
+  0% { opacity: 0; transform: translate(var(--hx, 0px), 10px) scale(0.6); }
+  20% { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--hx-end, 0px), -82px) scale(1.15); }
+}
+
+/* ---------------- Interactive Wrapped Christmas Presents ---------------- */
+.presents-row {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 14px;
+  padding: 6px 14px 4px;
+  width: 100%;
+}
+
+.present-box {
+  position: relative;
+  width: 66px;
+  height: 54px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 16px rgba(18, 4, 5, 0.45);
+  transition: transform 0.28s var(--ease-spring), box-shadow 0.28s ease;
+}
+
+.present-box:hover {
+  transform: translateY(-6px) rotate(-2deg);
+  box-shadow: 0 12px 22px rgba(18, 4, 5, 0.55);
+}
+
+.present-box.is-opened {
+  transform: translateY(-4px);
+  outline: 2px solid var(--gold-light);
+  outline-offset: 2px;
+}
+
+/* Lid & Bow */
+.present-box__lid {
+  position: absolute;
+  top: -8px;
+  left: -4px;
+  right: -4px;
+  height: 14px;
+  border-radius: 4px;
+  background: inherit;
+  filter: brightness(1.1);
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.25);
+  transition: transform 0.35s var(--ease-spring);
+}
+
+.present-box.is-opened .present-box__lid {
+  transform: translateY(-6px) rotate(-8deg);
+}
+
+.present-box__ribbon-v {
+  position: absolute;
+  top: -8px;
+  bottom: 0;
+  left: 50%;
+  width: 10px;
+  transform: translateX(-50%);
+}
+
+.present-box__ribbon-h {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 52%;
+  height: 9px;
+  transform: translateY(-50%);
+}
+
+.present-box__bow {
+  position: absolute;
+  top: -17px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 26px;
+  height: 12px;
+}
+
+.present-box__bow::before,
+.present-box__bow::after {
+  content: "";
+  position: absolute;
+  width: 13px;
+  height: 10px;
+  border-radius: 8px 8px 2px 8px;
+  border: 2.5px solid var(--gold-light);
+}
+
+.present-box__bow::before { left: 0; transform: rotate(-18deg); }
+.present-box__bow::after { right: 0; transform: scaleX(-1) rotate(-18deg); }
+
+.present-box__tag {
+  position: relative;
+  z-index: 2;
+  padding: 2px 6px;
+  border-radius: 3px;
+  background: rgba(251, 246, 236, 0.94);
+  color: var(--ink-dark);
+  font-family: var(--font-hand);
+  font-size: 0.76rem;
+  font-weight: 700;
+  line-height: 1.1;
+  white-space: nowrap;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* Gift Color Variants */
+.present-box--burgundy { background: #8f1d24; }
+.present-box--burgundy .present-box__ribbon-v,
+.present-box--burgundy .present-box__ribbon-h { background: var(--gold); }
+
+.present-box--forest { background: #2d4c31; height: 60px; width: 62px; }
+.present-box--forest .present-box__ribbon-v,
+.present-box--forest .present-box__ribbon-h { background: var(--cream); }
+
+.present-box--candy {
+  background: repeating-linear-gradient(-45deg, var(--candy-red) 0 7px, var(--candy-white) 7px 14px);
+}
+.present-box--candy .present-box__ribbon-v,
+.present-box--candy .present-box__ribbon-h { background: var(--forest); }
+
+.present-box--gold { background: linear-gradient(145deg, #dfba72, #b4853b); width: 70px; height: 52px; }
+.present-box--gold .present-box__ribbon-v,
+.present-box--gold .present-box__ribbon-h { background: var(--candy-red); }
+
+/* Gift Note Reveal Card */
+.gift-note-card {
+  margin-top: 12px;
+  animation: giftNotePop 0.35s var(--ease-out);
+}
+
+.gift-note-card__inner {
+  position: relative;
+  background: var(--ivory);
+  color: var(--ink-dark);
+  border-radius: 12px;
+  padding: 20px 22px 18px;
+  border: 1.5px solid var(--gold);
+  text-align: center;
+  box-shadow: var(--shadow-soft);
+}
+
+.gift-note-badge {
+  display: inline-block;
+  margin-bottom: 6px;
+  padding: 2px 12px;
+  border-radius: 999px;
+  background: var(--burgundy);
+  color: var(--gold-light);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.gift-note-title {
+  margin: 4px 0 8px;
+  font-family: var(--font-serif);
+  font-size: 1.38rem;
+  color: var(--burgundy);
+}
+
+.gift-note-message {
+  margin: 0 auto 14px;
+  max-width: 520px;
+  font-family: var(--font-hand);
+  font-size: 1.32rem;
+  line-height: 1.35;
+  color: var(--ink-dark);
+}
+
+.gift-note-close {
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: rgba(93, 20, 26, 0.1);
+  color: var(--burgundy);
+  font-size: 0.82rem;
+  font-weight: 600;
+  transition: background 0.2s ease;
+}
+
+.gift-note-close:hover {
+  background: rgba(93, 20, 26, 0.18);
+}
+
+@keyframes giftNotePop {
+  from { opacity: 0; transform: translateY(-8px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ---------------- Gift #3 Pixel Christmas Date Coupon ---------------- */
+.pixel-coupon-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 0;
+}
+
+.pixel-coupon-wrap[hidden],
+.gift-note-card__inner[hidden] {
+  display: none;
+}
+
+.pixel-coupon {
+  width: 100%;
+  max-width: 440px;
+  min-height: 190px;
+  padding: 0;
+  perspective: 1000px;
+  display: block;
+}
+
+.pixel-coupon__inner {
+  position: relative;
+  display: block;
+  width: 100%;
+  min-height: 190px;
+  transform-style: preserve-3d;
+  transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pixel-coupon.is-flipped .pixel-coupon__inner {
+  transform: rotateY(180deg);
+}
+
+.pixel-coupon__face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  display: grid;
+  grid-template-columns: 21% 79%;
+  align-items: center;
+  background-image: url("../assets/scene/pixel-coupon-ticket.svg");
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 12px 22px rgba(15, 4, 5, 0.5));
+}
+
+.pixel-coupon__face--back {
+  transform: rotateY(180deg);
+}
+
+/* Vertical embossed stub text matching reference */
+.pixel-coupon__stub {
+  display: grid;
+  place-items: center;
+  font-family: "Silkscreen", monospace;
+  font-size: clamp(0.88rem, 3.2vw, 1.15rem);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #cf871c;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  user-select: none;
+  padding-left: 4px;
+}
+
+.pixel-coupon__body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 16px 22px 16px 14px;
+  text-align: center;
+}
+
+.pixel-coupon__title {
+  font-family: "Silkscreen", monospace;
+  font-size: clamp(1rem, 4.1vw, 1.38rem);
+  font-weight: 700;
+  line-height: 1.18;
+  color: #4d1909;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.pixel-coupon__dots {
+  width: 84%;
+  height: 3px;
+  background: repeating-linear-gradient(
+    90deg,
+    #b26e12 0 4px,
+    transparent 4px 9px
+  );
+}
+
+.pixel-coupon__sub {
+  font-family: "Silkscreen", monospace;
+  font-size: clamp(0.68rem, 2.5vw, 0.82rem);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #4d1909;
+  text-transform: uppercase;
+}
+
+.pixel-coupon__message {
+  font-family: "Silkscreen", monospace;
+  font-size: clamp(0.76rem, 2.9vw, 0.94rem);
+  font-weight: 700;
+  line-height: 1.36;
+  color: #4d1909;
+  max-width: 290px;
+}
+
+.pixel-coupon-close {
+  background: var(--ivory);
+  color: var(--burgundy);
+  border: 1.5px solid var(--gold);
+  box-shadow: 0 4px 12px rgba(15, 4, 5, 0.35);
+}
+
+.pixel-coupon-close:hover {
+  background: var(--cream);
+}
+
+@media (max-width: 640px) {
+  .scene-section {
+    padding-top: 30px;
+    padding-bottom: 56px;
+  }
+  .scene-section .section-header {
+    margin-bottom: 18px;
+  }
+  .room-frame {
+    padding: 10px;
+  }
+  .living-room {
+    min-height: 388px;
+    padding-bottom: 14px;
+  }
+  .room-window {
+    top: 22px;
+    left: 3.5%;
+    width: clamp(70px, 20vw, 92px);
+    height: clamp(86px, 24vw, 112px);
+  }
+  .room-fireplace {
+    right: 2.5%;
+    bottom: 22%;
+    width: clamp(118px, 34vw, 152px);
+  }
+  .chimney-breast {
+    height: clamp(80px, 21vw, 108px);
+  }
+  .mantle-wreath {
+    width: 36px;
+    height: 36px;
+    border-width: 6px;
+    bottom: 26px;
+  }
+  .characters-stage {
+    align-self: flex-start;
+    margin-left: 2.5%;
+    margin-top: 96px;
+  }
+  .character-img {
+    width: clamp(146px, 41vw, 184px);
+  }
+  .character-speech {
+    font-size: 0.98rem;
+    padding: 4px 12px;
+    max-width: 205px;
+    text-align: center;
+  }
+  .presents-row {
+    gap: 12px;
+  }
+  .present-box {
+    width: 60px;
+    height: 46px;
+  }
+  .present-box--forest {
+    width: 62px;
+    height: 50px;
+  }
+  .present-box__tag {
+    font-size: 0.72rem;
+    padding: 2px 5px;
+  }
+  .pixel-coupon {
+    min-height: 172px;
+  }
+  .pixel-coupon__inner {
+    min-height: 172px;
+  }
+  .pixel-coupon__body {
+    gap: 8px;
+    padding: 14px 16px 14px 10px;
+  }
+}

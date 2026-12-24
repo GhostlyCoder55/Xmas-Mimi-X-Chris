@@ -1,0 +1,50 @@
+/* ==========================================================================
+   Design Tokens — Vintage Christmas Scrapbook & Stationery Palette
+   ========================================================================== */
+:root {
+  /* Core Palette */
+  --burgundy-deep: #430d12;
+  --burgundy: #5d141a;
+  --burgundy-rich: #781c23;
+  --cranberry: #a5242c;
+
+  --forest-deep: #1d2f20;
+  --forest: #2e4430;
+  --forest-sage: #445a3d;
+
+  --ivory: #fbf6ec;
+  --cream: #f4ead6;
+  --parchment: #e9d8bc;
+  --paper-shadow: rgba(48, 18, 12, 0.22);
+
+  --gold: #d6ae65;
+  --gold-light: #f3d99b;
+  --gold-dark: #a67c37;
+
+  --candy-red: #b7222b;
+  --candy-white: #fcf8f2;
+
+  /* Ink & Text */
+  --ink-dark: #351715;
+  --ink-muted: #6c4640;
+  --ink-light: #fbf4e6;
+  --ink-light-soft: rgba(251, 244, 230, 0.8);
+
+  /* Typography */
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-script: "Great Vibes", cursive;
+  --font-hand: "Caveat", cursive;
+  --font-body: "Lora", Georgia, serif;
+
+  /* Elevation & Radii */
+  --radius-sm: 6px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --shadow-soft: 0 10px 30px rgba(24, 5, 7, 0.28);
+  --shadow-card: 0 18px 46px rgba(24, 5, 7, 0.42);
+  --shadow-polaroid: 0 10px 26px rgba(34, 12, 10, 0.22), 0 2px 6px rgba(34, 12, 10, 0.14);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
