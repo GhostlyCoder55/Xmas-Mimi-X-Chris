@@ -26,7 +26,7 @@
   <link rel="stylesheet" href="css/tokens.css?v=8" />
   <link rel="stylesheet" href="css/base.css?v=8" />
   <link rel="stylesheet" href="css/opening.css?v=8" />
-  <link rel="stylesheet" href="css/scene.css?v=11" />
+  <link rel="stylesheet" href="css/scene.css?v=13" />
   <link rel="stylesheet" href="css/letter.css?v=8" />
   <link rel="stylesheet" href="css/player.css?v=8" />
 </head>
@@ -195,15 +195,10 @@
             </div>
 
             <!-- Right: Pixel-Art Brick Chimney & Cozy Christmas Fireplace -->
-            <button
-              type="button"
-              class="room-fireplace"
-              id="fireplace-btn"
-              aria-label="Toggle extra fireplace glow"
-            >
-              <span class="fireplace-glow" aria-hidden="true"></span>
-              <span class="fireplace-sprite" id="fireplace-sprite" aria-hidden="true"></span>
-            </button>
+            <div class="room-fireplace" aria-hidden="true">
+              <span class="fireplace-glow"></span>
+              <span class="fireplace-sprite" id="fireplace-sprite"></span>
+            </div>
 
             <!-- Cozy Woven Rug -->
             <div class="cozy-rug" aria-hidden="true">
@@ -256,7 +251,7 @@
                 <span class="pixel-coupon__inner">
                   <!-- Front Face -->
                   <span class="pixel-coupon__face pixel-coupon__face--front">
-                    <span class="pixel-coupon__stub" aria-hidden="true">MIMI</span>
+                    <span class="pixel-coupon__stub" aria-hidden="true">COUPON</span>
                     <span class="pixel-coupon__body">
                       <span class="pixel-coupon__title" id="coupon-front-title">MIMI'S WISH IS CHRIS'S COMMAND</span>
                       <span class="pixel-coupon__dots" aria-hidden="true"></span>

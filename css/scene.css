@@ -58,15 +58,6 @@
   background: #4e181c;
 }
 
-.living-room.is-cozy-boost .fireplace-glow {
-  opacity: 1;
-  transform: scale(1.24);
-}
-
-.living-room.is-cozy-boost .fireplace-sprite {
-  filter: drop-shadow(0 6px 20px rgba(255, 145, 42, 0.55));
-}
-
 /* Wallpaper, Wainscoting & Wooden Floor */
 .room-wall {
   position: absolute;
@@ -225,9 +216,8 @@
   bottom: 20%;
   width: clamp(160px, 34vw, 240px);
   aspect-ratio: 464 / 736;
-  padding: 0;
   z-index: 2;
-  display: block;
+  pointer-events: none;
 }
 
 .fireplace-glow {
@@ -812,9 +802,9 @@
   display: grid;
   place-items: center;
   font-family: "Silkscreen", monospace;
-  font-size: clamp(0.88rem, 3.2vw, 1.15rem);
+  font-size: clamp(0.76rem, 2.7vw, 0.98rem);
   font-weight: 700;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.08em;
   color: #cf871c;
   writing-mode: vertical-rl;
   transform: rotate(180deg);

@@ -3,7 +3,7 @@ import { initSnow } from "./snow.js";
 import { initPlayer } from "./player.js";
 import { initOpening } from "./opening.js?v=2";
 import { initCharacters } from "./characters.js?v=2";
-import { initScene } from "./scene.js?v=7";
+import { initScene } from "./scene.js?v=8";
 import { initLetter } from "./letter.js?v=2";
 
 function hydrateStaticCopy() {

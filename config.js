@@ -72,7 +72,7 @@ export const SITE_CONFIG = {
     {
       id: "gift-2",
       label: "Forest green gift with cream ribbon",
-      tag: "Open me",
+      tag: "For Mimi #2",
       style: "forest",
       title: "Gift 2 – Favourite Moment",
       message:

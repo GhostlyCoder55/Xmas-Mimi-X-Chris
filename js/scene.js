@@ -14,8 +14,6 @@ export function initScene(presents, onGiftSound) {
   const couponBackMsg = document.getElementById("coupon-back-message");
   const couponBackNote = document.getElementById("coupon-back-note");
   const couponClose = document.getElementById("coupon-close");
-  const livingRoom = document.getElementById("living-room");
-  const fireplaceBtn = document.getElementById("fireplace-btn");
   const fireplaceSprite = document.getElementById("fireplace-sprite");
 
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -147,13 +145,5 @@ export function initScene(presents, onGiftSound) {
         setFireplaceFrame(frame);
       }, 170);
     }
-  }
-
-  // Interactive Fireplace Glow Toggle
-  if (fireplaceBtn && livingRoom) {
-    fireplaceBtn.addEventListener("click", () => {
-      livingRoom.classList.toggle("is-cozy-boost");
-      if (onGiftSound) onGiftSound();
-    });
   }
 }
