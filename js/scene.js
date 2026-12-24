@@ -69,7 +69,7 @@ export function initScene(presents, onGiftSound) {
           standardNoteEl.hidden = true;
           couponWrap.hidden = false;
 
-          if (couponFrontTitle) couponFrontTitle.textContent = gift.frontTitle || "ONE MIMI'S WISH IS CHRIS'S COMMAND";
+          if (couponFrontTitle) couponFrontTitle.textContent = gift.frontTitle || "MIMI'S WISH IS CHRIS'S COMMAND";
           if (couponFrontHint) couponFrontHint.textContent = `▪ ${gift.frontHint || "Tap to flip"} ▪`;
           if (couponBackMsg) {
             couponBackMsg.textContent =

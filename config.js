@@ -103,7 +103,7 @@ export const SITE_CONFIG = {
       tag: "Coupon",
       style: "candy",
       type: "coupon",
-      frontTitle: "ONE MIMI'S WISH IS CHRIS'S COMMAND",
+      frontTitle: "MIMI'S WISH IS CHRIS'S COMMAND",
       frontHint: "Tap to flip",
       backMessage:
         "Show me this coupon and I'll automatically say YES. No questions, no negotiations, no complaints. You get your way.",

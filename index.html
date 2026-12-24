@@ -26,7 +26,7 @@
   <link rel="stylesheet" href="css/tokens.css?v=8" />
   <link rel="stylesheet" href="css/base.css?v=8" />
   <link rel="stylesheet" href="css/opening.css?v=8" />
-  <link rel="stylesheet" href="css/scene.css?v=8" />
+  <link rel="stylesheet" href="css/scene.css?v=10" />
   <link rel="stylesheet" href="css/letter.css?v=8" />
   <link rel="stylesheet" href="css/player.css?v=8" />
 </head>
@@ -152,7 +152,6 @@
         <header class="section-header reveal-on-scroll">
           <p class="section-eyebrow">Stepping Inside</p>
           <h2 class="section-title">A Cozy Christmas Night</h2>
-          <p class="section-subtitle">Tap on Chris &amp; Mimi or just open the presents by the fire.</p>
         </header>
 
         <!-- Cozy Christmas Living Room Stage -->
@@ -275,7 +274,7 @@
                 type="button"
                 class="pixel-coupon"
                 id="pixel-coupon-btn"
-                aria-label="One Mimi's Wish Is Chris's Command Coupon — tap to flip"
+                aria-label="Mimi's Wish Is Chris's Command coupon — tap to flip"
                 aria-pressed="false"
               >
                 <span class="pixel-coupon__inner">
@@ -283,7 +282,7 @@
                   <span class="pixel-coupon__face pixel-coupon__face--front">
                     <span class="pixel-coupon__stub" aria-hidden="true">MIMI</span>
                     <span class="pixel-coupon__body">
-                      <span class="pixel-coupon__title" id="coupon-front-title">ONE MIMI'S WISH IS CHRIS'S COMMAND</span>
+                      <span class="pixel-coupon__title" id="coupon-front-title">MIMI'S WISH IS CHRIS'S COMMAND</span>
                       <span class="pixel-coupon__dots" aria-hidden="true"></span>
                       <span class="pixel-coupon__sub" id="coupon-front-hint">▪ TAP TO FLIP ▪</span>
                     </span>
@@ -302,7 +301,7 @@
                   </span>
                 </span>
               </button>
-              <button type="button" class="gift-note-close pixel-coupon-close" id="coupon-close" aria-label="Close Coupon">
+              <button type="button" class="gift-note-close pixel-coupon-close" id="coupon-close" aria-label="Close Mimi's Wish Is Chris's Command coupon">
                 Close ✕
               </button>
             </div>
@@ -389,6 +388,15 @@
     </section>
   </main>
 
+  <!-- Full-Screen Welcome Message (stays 5s in the middle of the screen once the surprise opens) -->
+  <div id="welcome-popup" class="welcome-popup" role="status" aria-live="polite" hidden>
+    <div class="welcome-popup__inner">
+      <span class="welcome-popup__icon" aria-hidden="true">✦</span>
+      <p class="welcome-popup__text">Tap on Chris &amp; Mimi or just open the presents by the fire.</p>
+      <span class="welcome-popup__ornament" aria-hidden="true"></span>
+    </div>
+  </div>
+
   <!-- ====================================================================== -->
   <!-- PERSISTENT FLOATING CHRISTMAS MUSIC PLAYER                             -->
   <!-- ====================================================================== -->
@@ -419,6 +427,6 @@
   </aside>
 
   <!-- Main Application Entrypoint -->
-  <script type="module" src="js/main.js?v=8"></script>
+  <script type="module" src="js/main.js?v=9"></script>
 </body>
 </html>
