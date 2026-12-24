@@ -70,7 +70,6 @@ export const SITE_CONFIG = {
       "Merry Christmas, Mimi! ❤️",
       "You're my favorite gift ✨",
       "Cozy by the fire with you 🎄",
-      "All I want for Christmas is you ♪",
       "Sending you the biggest hug ❤️",
     ],
   },
