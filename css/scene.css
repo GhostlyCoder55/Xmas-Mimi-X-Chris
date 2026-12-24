@@ -833,7 +833,7 @@
 .pixel-coupon {
   width: 100%;
   max-width: 440px;
-  min-height: 190px;
+  min-height: 224px;
   padding: 0;
   perspective: 1000px;
   display: block;
@@ -843,7 +843,7 @@
   position: relative;
   display: block;
   width: 100%;
-  min-height: 190px;
+  min-height: 224px;
   transform-style: preserve-3d;
   transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -898,9 +898,9 @@
 
 .pixel-coupon__title {
   font-family: "Silkscreen", monospace;
-  font-size: clamp(1rem, 4.1vw, 1.38rem);
+  font-size: clamp(0.86rem, 3.5vw, 1.14rem);
   font-weight: 700;
-  line-height: 1.18;
+  line-height: 1.22;
   color: #4d1909;
   text-transform: uppercase;
   letter-spacing: 0.02em;
@@ -927,11 +927,11 @@
 
 .pixel-coupon__message {
   font-family: "Silkscreen", monospace;
-  font-size: clamp(0.76rem, 2.9vw, 0.94rem);
+  font-size: clamp(0.6rem, 2.25vw, 0.76rem);
   font-weight: 700;
-  line-height: 1.36;
+  line-height: 1.34;
   color: #4d1909;
-  max-width: 290px;
+  max-width: 310px;
 }
 
 .pixel-coupon-close {
@@ -1010,13 +1010,13 @@
     padding: 2px 5px;
   }
   .pixel-coupon {
-    min-height: 172px;
+    min-height: 204px;
   }
   .pixel-coupon__inner {
-    min-height: 172px;
+    min-height: 204px;
   }
   .pixel-coupon__body {
-    gap: 8px;
+    gap: 7px;
     padding: 14px 16px 14px 10px;
   }
 }

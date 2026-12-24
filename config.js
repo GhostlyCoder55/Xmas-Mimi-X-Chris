@@ -103,9 +103,10 @@ export const SITE_CONFIG = {
       tag: "Coupon",
       style: "candy",
       type: "coupon",
-      frontTitle: "Christmas Date Coupon",
+      frontTitle: "ONE MIMI'S WISH IS CHRIS'S COMMAND",
       frontHint: "Tap to flip",
-      backMessage: "One date night where you get spoiled and pampered",
+      backMessage:
+        "Show me this coupon and I'll automatically say YES. No questions, no negotiations, no complaints. You get your way.",
       backNote: "Redeemable once",
     },
   ],
