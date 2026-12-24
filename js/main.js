@@ -2,8 +2,8 @@ import { SITE_CONFIG } from "../config.js?v=4";
 import { initSnow } from "./snow.js";
 import { initPlayer } from "./player.js";
 import { initOpening } from "./opening.js?v=2";
-import { initCharacters } from "./characters.js";
-import { initScene } from "./scene.js?v=6";
+import { initCharacters } from "./characters.js?v=2";
+import { initScene } from "./scene.js?v=7";
 import { initLetter } from "./letter.js?v=2";
 
 function hydrateStaticCopy() {

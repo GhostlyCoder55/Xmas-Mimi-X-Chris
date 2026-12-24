@@ -104,23 +104,12 @@ input:focus-visible {
   color: var(--ivory);
 }
 
-.section-subtitle {
-  margin: 0 auto;
-  max-width: 460px;
-  font-size: 0.96rem;
-  color: var(--ink-light-soft);
-}
-
 .section-header--dark .section-eyebrow {
   color: var(--cranberry);
 }
 
 .section-header--dark .section-title {
   color: var(--ink-dark);
-}
-
-.section-header--dark .section-subtitle {
-  color: var(--ink-muted);
 }
 
 /* Candy-Cane Vintage Ribbon Divider */

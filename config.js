@@ -24,14 +24,7 @@ export const SITE_CONFIG = {
   // --------------------------------------------------------------------------
   // 2. Pixel-Art Characters (Mimi & Chris)
   // --------------------------------------------------------------------------
-  // Default mode "couple" uses your 4-frame combined Mimi & Chris pixel-art
-  // sprite frames (already preloaded from your uploaded sprite sheet!).
-  //
-  // If you ever want separate sprites for Mimi and Chris instead, set:
-  //   mode: "separate"
-  // and provide their individual frame paths under `mimi` and `chris`.
   characters: {
-    mode: "couple", // "couple" | "separate"
     alt: "Pixel-art Mimi and Chris wearing Santa hats together by the fireplace",
 
     // Combined couple frames (currently using your uploaded pixel-art sprite!)
@@ -52,18 +45,6 @@ export const SITE_CONFIG = {
       { frame: "wink", duration: 1450 },
       { frame: "smile", duration: 1800 },
     ],
-
-    // Optional separate character sprites (used only when mode === "separate")
-    mimi: {
-      name: "Mimi",
-      frames: ["assets/characters/frame-smile.png"],
-      frameDurationMs: 600,
-    },
-    chris: {
-      name: "Chris",
-      frames: ["assets/characters/frame-smile.png"],
-      frameDurationMs: 600,
-    },
 
     // Playful little notes shown when Mimi taps on the characters
     tapMessages: [

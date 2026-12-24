@@ -58,9 +58,13 @@
   background: #4e181c;
 }
 
-.living-room.is-cozy-boost .fire-glow {
+.living-room.is-cozy-boost .fireplace-glow {
   opacity: 1;
-  transform: scale(1.25);
+  transform: scale(1.24);
+}
+
+.living-room.is-cozy-boost .fireplace-sprite {
+  filter: drop-shadow(0 6px 20px rgba(255, 145, 42, 0.55));
 }
 
 /* Wallpaper, Wainscoting & Wooden Floor */
@@ -217,267 +221,41 @@
 /* ---------------- Pixel-Art Brick Chimney & Fireplace (Right) ---------------- */
 .room-fireplace {
   position: absolute;
-  right: 4%;
-  bottom: 22%;
-  width: clamp(138px, 31vw, 224px);
-  z-index: 2;
-}
-
-/* Pixel-art brick pattern shared by chimney breast & fireplace body */
-.chimney-breast {
-  position: relative;
-  margin: 0 auto;
-  width: 68%;
-  height: clamp(104px, 22vw, 152px);
-  background-color: #6d271f;
-  background-image:
-    linear-gradient(180deg, rgba(22, 8, 6, 0.45) 2px, transparent 2px),
-    linear-gradient(90deg, rgba(22, 8, 6, 0.42) 2px, transparent 2px),
-    linear-gradient(180deg, rgba(255, 195, 130, 0.08) 0 4px, transparent 4px);
-  background-size: 24px 12px;
-  border-left: 3px solid #3c1511;
-  border-right: 3px solid #3c1511;
-  box-shadow: inset 0 -18px 24px rgba(255, 148, 56, 0.14);
-}
-
-.mantle-wreath {
-  position: absolute;
-  bottom: 34px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  border: 9px solid var(--forest);
-  box-shadow:
-    inset 0 0 0 2px #446644,
-    0 4px 10px rgba(0, 0, 0, 0.42);
-}
-
-.wreath-bow {
-  position: absolute;
-  bottom: -11px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 16px;
-  height: 10px;
-  border-radius: 3px;
-  background: var(--candy-red);
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.35);
-}
-
-.mantle-decor {
-  position: relative;
-  margin-top: -32px;
-  height: 32px;
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  padding: 0 14px;
-  z-index: 3;
-}
-
-.mantle-candle {
-  position: relative;
-  width: 10px;
-  height: 22px;
-  background: repeating-linear-gradient(
-    90deg,
-    #f0dfc0 0 4px,
-    #fffaf0 4px 10px
-  );
-  border: 1px solid #8a6a44;
-  border-bottom: none;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
-}
-
-.mantle-candle--2 {
-  height: 16px;
-}
-
-.candle-flame {
-  position: absolute;
-  top: -9px;
-  left: 50%;
-  width: 6px;
-  height: 8px;
-  transform: translateX(-50%);
-  background: #ffd35c;
-  box-shadow:
-    0 -2px 0 0 #ff7e29,
-    0 0 8px 2px rgba(255, 190, 74, 0.72);
-  animation: candlePixelFlicker 0.6s steps(2) infinite alternate;
-}
-
-@keyframes candlePixelFlicker {
-  0% { transform: translateX(-50%) scaleY(0.9); }
-  100% { transform: translateX(-50%) scaleY(1.1); }
-}
-
-.mantle-candycane {
-  width: 8px;
-  height: 22px;
-  border-radius: 4px 4px 0 0;
-  background: repeating-linear-gradient(
-    -45deg,
-    var(--candy-red) 0 4px,
-    var(--candy-white) 4px 8px
-  );
-  transform: rotate(-10deg);
-}
-
-.mantle-candycane--r {
-  transform: rotate(10deg);
-}
-
-.mantle-shelf {
-  position: relative;
-  height: 16px;
-  border-radius: 2px;
-  background: linear-gradient(180deg, #865035 0 6px, #683b26 6px 12px, #472517 12px 16px);
-  border: 2px solid #2c150c;
-  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.42);
-  z-index: 4;
-}
-
-.mantle-garland {
-  position: absolute;
-  left: 6px;
-  right: 6px;
-  bottom: -7px;
-  height: 9px;
-  border-radius: 0 0 10px 10px;
-  background: repeating-linear-gradient(
-    90deg,
-    #253d26 0 10px,
-    #365537 10px 20px
-  );
-}
-
-.fireplace-body {
-  position: relative;
-  margin: 0 10px;
-  height: clamp(104px, 22vw, 136px);
-  background-color: #7c3024;
-  background-image:
-    linear-gradient(90deg, rgba(32, 11, 8, 0.48) 2px, transparent 2px),
-    linear-gradient(180deg, rgba(32, 11, 8, 0.48) 2px, transparent 2px),
-    linear-gradient(180deg, rgba(255, 195, 130, 0.08) 0 4px, transparent 4px);
-  background-size: 24px 12px;
-  border-left: 3px solid #3c1511;
-  border-right: 3px solid #3c1511;
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  padding: 0 14px;
-}
-
-/* Stepped pixel-art stone lintel above the firebox */
-.fireplace-lintel {
-  position: absolute;
-  top: 14px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 82%;
-  height: 12px;
-  background: repeating-linear-gradient(
-    90deg,
-    #58413a 0 18px,
-    #45312b 18px 20px
-  );
-  border: 2px solid #2b1815;
-  box-shadow: 0 3px 0 rgba(22, 8, 6, 0.45);
-  z-index: 3;
-}
-
-.firebox {
-  position: relative;
-  width: 76%;
-  height: 78%;
-  border-radius: 4px 4px 0 0;
-  background:
-    radial-gradient(circle at 50% 82%, rgba(255, 140, 40, 0.32), transparent 62%),
-    #181115;
-  overflow: hidden;
-  border: 4px solid #3a2623;
-  border-bottom: none;
+  right: 3.5%;
+  bottom: 20%;
+  width: clamp(160px, 34vw, 240px);
+  aspect-ratio: 464 / 736;
   padding: 0;
-  box-shadow: inset 0 6px 14px rgba(0, 0, 0, 0.7);
+  z-index: 2;
+  display: block;
 }
 
-.fire-glow {
+.fireplace-glow {
   position: absolute;
-  inset: -14px;
-  background: radial-gradient(circle at 50% 82%, rgba(255, 152, 48, 0.62), transparent 68%);
-  opacity: 0.78;
+  inset: 46% 10% 2% 10%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 148, 48, 0.52), transparent 70%);
+  filter: blur(12px);
+  opacity: 0.72;
   transition: opacity 0.35s ease, transform 0.35s ease;
   pointer-events: none;
 }
 
-/* 8-Frame Pixel-Art Chimney Flame Sprite */
-.pixel-flame {
-  position: absolute;
-  bottom: 9px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: clamp(58px, 13vw, 84px);
-  height: clamp(70px, 16vw, 102px);
-  background-image: url("../assets/scene/chimney-flames-sheet.png");
+/* 4-Frame Pixel-Art Fireplace Sprite Sheet */
+.fireplace-sprite {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  background-image: url("../assets/scene/fireplace-spritesheet.png");
   background-repeat: no-repeat;
-  background-size: 800% 100%;
+  background-size: 400% 100%;
   background-position: 0% 0%;
   image-rendering: pixelated;
   image-rendering: crisp-edges;
-  filter: drop-shadow(0 0 10px rgba(255, 145, 42, 0.65));
+  filter: drop-shadow(0 8px 16px rgba(18, 4, 5, 0.48));
+  transition: filter 0.35s ease;
   pointer-events: none;
-  z-index: 2;
-}
-
-.ember {
-  position: absolute;
-  bottom: 26px;
-  width: 3px;
-  height: 3px;
-  background: #ffd978;
-  animation: riseEmber 2.2s steps(6) infinite;
-  z-index: 3;
-}
-
-.ember--1 { left: 36%; animation-delay: 0s; }
-.ember--2 { left: 58%; animation-delay: 0.8s; }
-.ember--3 { left: 48%; animation-delay: 1.5s; }
-
-/* Pixel-art burning logs */
-.fire-logs {
-  position: absolute;
-  bottom: 2px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 62px;
-  height: 12px;
-  background:
-    linear-gradient(90deg, #3c1e12 0 18px, #ff7a1f 18px 26px, #4d2616 26px 42px, #ff9933 42px 48px, #3c1e12 48px 62px);
-  border: 2px solid #22100a;
-  box-shadow: 0 -2px 6px rgba(255, 122, 31, 0.45);
-  z-index: 3;
-}
-
-@keyframes riseEmber {
-  0% { transform: translateY(0); opacity: 0.95; }
-  100% { transform: translateY(-48px) translateX(6px); opacity: 0; }
-}
-
-.fireplace-hearth {
-  height: 14px;
-  margin: 0 2px;
-  border-radius: 2px;
-  background: repeating-linear-gradient(
-    90deg,
-    #664538 0 22px,
-    #4c3127 22px 24px
-  );
-  border: 2px solid #291610;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.42);
 }
 
 /* ---------------- Cozy Rug ---------------- */
@@ -585,10 +363,6 @@
   -webkit-user-drag: none;
 }
 
-.character-img--single {
-  width: clamp(115px, 28vw, 155px);
-}
-
 @keyframes gentleIdleBounce {
   0%, 100% { transform: translateY(0px); }
   50% { transform: translateY(-4px); }
@@ -632,73 +406,228 @@
   flex-wrap: wrap;
   justify-content: center;
   align-items: flex-end;
-  gap: 14px;
-  padding: 6px 14px 4px;
+  gap: 18px;
+  padding: 22px 14px 4px;
   width: 100%;
 }
 
 .present-box {
   position: relative;
   width: 66px;
-  height: 54px;
-  border-radius: 6px;
+  height: 52px;
+  padding: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 8px 16px rgba(18, 4, 5, 0.45);
-  transition: transform 0.28s var(--ease-spring), box-shadow 0.28s ease;
+  --box-bg: #8f1d24;
+  --lid-bg: #a4232b;
+  --ribbon-color: var(--gold);
+  --bow-color: var(--gold-light);
+  filter: drop-shadow(0 8px 12px rgba(18, 4, 5, 0.45));
+  transition: transform 0.28s var(--ease-spring), filter 0.28s ease;
 }
 
 .present-box:hover {
-  transform: translateY(-6px) rotate(-2deg);
-  box-shadow: 0 12px 22px rgba(18, 4, 5, 0.55);
+  transform: translateY(-3px);
+  filter: drop-shadow(0 12px 16px rgba(18, 4, 5, 0.54));
+}
+
+.present-box:hover:not(.is-opened) .present-box__lid {
+  transform: translateY(-2px) rotate(-2.5deg);
 }
 
 .present-box.is-opened {
-  transform: translateY(-4px);
-  outline: 2px solid var(--gold-light);
-  outline-offset: 2px;
+  animation: presentBoxPop 0.42s var(--ease-spring);
 }
 
-/* Lid & Bow */
-.present-box__lid {
+@keyframes presentBoxPop {
+  0% { transform: scale(1, 1); }
+  30% { transform: scale(1.06, 0.93); }
+  65% { transform: scale(0.98, 1.03); }
+  100% { transform: scale(1, 1); }
+}
+
+/* Warm golden surprise glow emerging from inside an opened box */
+.present-box__glow {
   position: absolute;
-  top: -8px;
-  left: -4px;
-  right: -4px;
-  height: 14px;
-  border-radius: 4px;
-  background: inherit;
-  filter: brightness(1.1);
-  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.25);
-  transition: transform 0.35s var(--ease-spring);
+  left: 50%;
+  bottom: 72%;
+  width: 78px;
+  height: 46px;
+  transform: translateX(-50%) scale(0.35);
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at 50% 80%,
+    rgba(255, 232, 152, 0.92) 0%,
+    rgba(255, 196, 86, 0.45) 48%,
+    transparent 74%
+  );
+  opacity: 0;
+  pointer-events: none;
+  z-index: 1;
+  transition: opacity 0.38s var(--ease-out), transform 0.45s var(--ease-spring);
 }
 
-.present-box.is-opened .present-box__lid {
-  transform: translateY(-6px) rotate(-8deg);
+.present-box.is-opened .present-box__glow {
+  opacity: 1;
+  transform: translateX(-50%) scale(1);
+}
+
+/* Tiny golden sparkles drifting upward when opened */
+.present-box__sparkles {
+  position: absolute;
+  inset: -26px 4px 70% 4px;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.present-box__sparkles i {
+  position: absolute;
+  bottom: 0;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #fff1b8;
+  box-shadow: 0 0 6px 1px rgba(255, 214, 102, 0.9);
+  opacity: 0;
+}
+
+.present-box__sparkles i:nth-child(1) { left: 26%; }
+.present-box__sparkles i:nth-child(2) { left: 52%; }
+.present-box__sparkles i:nth-child(3) { left: 74%; }
+
+.present-box.is-opened .present-box__sparkles i {
+  animation: giftSparkleFloat 1.6s ease-out infinite;
+}
+
+.present-box.is-opened .present-box__sparkles i:nth-child(2) {
+  animation-delay: 0.35s;
+}
+
+.present-box.is-opened .present-box__sparkles i:nth-child(3) {
+  animation-delay: 0.7s;
+}
+
+@keyframes giftSparkleFloat {
+  0% { opacity: 0; transform: translateY(4px) scale(0.5); }
+  25% { opacity: 1; transform: translateY(-8px) scale(1.1); }
+  100% { opacity: 0; transform: translateY(-28px) scale(0.4); }
+}
+
+/* Dark recessed interior rim revealed when the lid lifts off */
+.present-box__interior {
+  position: absolute;
+  top: -3px;
+  left: 2px;
+  right: 2px;
+  height: 11px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 50% 60%, #7d4a1e 0%, #2b100e 72%);
+  border: 1.5px solid rgba(255, 224, 150, 0.35);
+  box-shadow: inset 0 3px 6px rgba(0, 0, 0, 0.72);
+  opacity: 0;
+  transform: scaleY(0.5);
+  transition: opacity 0.25s ease, transform 0.32s var(--ease-out);
+  z-index: 1;
+}
+
+.present-box.is-opened .present-box__interior {
+  opacity: 1;
+  transform: scaleY(1);
+}
+
+/* Main Wrapped Box Body */
+.present-box__body {
+  position: absolute;
+  inset: 0;
+  border-radius: 4px 4px 6px 6px;
+  background: var(--box-bg);
+  overflow: hidden;
+  box-shadow:
+    inset 0 -6px 10px rgba(0, 0, 0, 0.24),
+    inset 4px 0 8px rgba(255, 255, 255, 0.08),
+    inset -4px 0 8px rgba(0, 0, 0, 0.16);
+  z-index: 2;
+}
+
+.present-box__lid-shadow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 8px;
+  background: linear-gradient(180deg, rgba(16, 4, 5, 0.42), transparent);
+  transition: opacity 0.3s ease;
+  z-index: 2;
+}
+
+.present-box.is-opened .present-box__lid-shadow {
+  opacity: 0.12;
 }
 
 .present-box__ribbon-v {
   position: absolute;
-  top: -8px;
+  top: 0;
   bottom: 0;
   left: 50%;
   width: 10px;
   transform: translateX(-50%);
+  background: var(--ribbon-color);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08);
 }
 
 .present-box__ribbon-h {
   position: absolute;
   left: 0;
   right: 0;
-  top: 52%;
+  top: 56%;
   height: 9px;
   transform: translateY(-50%);
+  background: var(--ribbon-color);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08);
+}
+
+/* Separate Hinged Lid with its own Ribbon & Bow attached */
+.present-box__lid {
+  position: absolute;
+  top: -7px;
+  left: -4px;
+  right: -4px;
+  height: 15px;
+  border-radius: 4px 4px 3px 3px;
+  background: var(--lid-bg);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.18),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.22),
+    0 3px 6px rgba(14, 3, 4, 0.34);
+  transform-origin: 8% 100%;
+  transition: transform 0.44s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+  z-index: 4;
+}
+
+.present-box.is-opened .present-box__lid {
+  transform: translate(-5px, -11px) rotate(-32deg);
+  transition: transform 0.52s cubic-bezier(0.34, 1.38, 0.64, 1), box-shadow 0.35s ease;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.18),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.22),
+    -4px 10px 14px rgba(14, 3, 4, 0.36);
+}
+
+.present-box__lid-ribbon {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 10px;
+  transform: translateX(-50%);
+  background: var(--ribbon-color);
+  filter: brightness(1.06);
 }
 
 .present-box__bow {
   position: absolute;
-  top: -17px;
+  top: -10px;
   left: 50%;
   transform: translateX(-50%);
   width: 26px;
@@ -712,7 +641,8 @@
   width: 13px;
   height: 10px;
   border-radius: 8px 8px 2px 8px;
-  border: 2.5px solid var(--gold-light);
+  border: 2.5px solid var(--bow-color);
+  background: rgba(255, 240, 200, 0.12);
 }
 
 .present-box__bow::before { left: 0; transform: rotate(-18deg); }
@@ -720,37 +650,43 @@
 
 .present-box__tag {
   position: relative;
-  z-index: 2;
+  z-index: 3;
+  margin-top: 6px;
   padding: 2px 6px;
   border-radius: 3px;
-  background: rgba(251, 246, 236, 0.94);
+  background: rgba(251, 246, 236, 0.95);
   color: var(--ink-dark);
   font-family: var(--font-hand);
   font-size: 0.76rem;
   font-weight: 700;
   line-height: 1.1;
   white-space: nowrap;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.22);
 }
 
 /* Gift Color Variants */
-.present-box--burgundy { background: #8f1d24; }
-.present-box--burgundy .present-box__ribbon-v,
-.present-box--burgundy .present-box__ribbon-h { background: var(--gold); }
+.present-box--burgundy {
+  --box-bg: #8f1d24;
+  --lid-bg: #a5242c;
+  --ribbon-color: var(--gold);
+  --bow-color: var(--gold-light);
+}
 
-.present-box--forest { background: #2d4c31; height: 60px; width: 62px; }
-.present-box--forest .present-box__ribbon-v,
-.present-box--forest .present-box__ribbon-h { background: var(--cream); }
+.present-box--forest {
+  width: 62px;
+  height: 58px;
+  --box-bg: #2d4c31;
+  --lid-bg: #375c3c;
+  --ribbon-color: var(--cream);
+  --bow-color: var(--gold-light);
+}
 
 .present-box--candy {
-  background: repeating-linear-gradient(-45deg, var(--candy-red) 0 7px, var(--candy-white) 7px 14px);
+  --box-bg: repeating-linear-gradient(-45deg, var(--candy-red) 0 7px, var(--candy-white) 7px 14px);
+  --lid-bg: repeating-linear-gradient(-45deg, #c72832 0 7px, #ffffff 7px 14px);
+  --ribbon-color: var(--forest);
+  --bow-color: var(--gold-light);
 }
-.present-box--candy .present-box__ribbon-v,
-.present-box--candy .present-box__ribbon-h { background: var(--forest); }
-
-.present-box--gold { background: linear-gradient(145deg, #dfba72, #b4853b); width: 70px; height: 52px; }
-.present-box--gold .present-box__ribbon-v,
-.present-box--gold .present-box__ribbon-h { background: var(--candy-red); }
 
 /* Gift Note Reveal Card */
 .gift-note-card {
@@ -967,18 +903,9 @@
     height: clamp(86px, 24vw, 112px);
   }
   .room-fireplace {
-    right: 2.5%;
-    bottom: 22%;
-    width: clamp(118px, 34vw, 152px);
-  }
-  .chimney-breast {
-    height: clamp(80px, 21vw, 108px);
-  }
-  .mantle-wreath {
-    width: 36px;
-    height: 36px;
-    border-width: 6px;
-    bottom: 26px;
+    right: 2%;
+    bottom: 20%;
+    width: clamp(134px, 38vw, 172px);
   }
   .characters-stage {
     align-self: flex-start;

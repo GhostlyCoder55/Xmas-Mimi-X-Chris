@@ -26,7 +26,7 @@
   <link rel="stylesheet" href="css/tokens.css?v=8" />
   <link rel="stylesheet" href="css/base.css?v=8" />
   <link rel="stylesheet" href="css/opening.css?v=8" />
-  <link rel="stylesheet" href="css/scene.css?v=10" />
+  <link rel="stylesheet" href="css/scene.css?v=11" />
   <link rel="stylesheet" href="css/letter.css?v=8" />
   <link rel="stylesheet" href="css/player.css?v=8" />
 </head>
@@ -195,39 +195,15 @@
             </div>
 
             <!-- Right: Pixel-Art Brick Chimney & Cozy Christmas Fireplace -->
-            <div class="room-fireplace">
-              <!-- Brick Chimney Breast rising to the ceiling -->
-              <div class="chimney-breast" aria-hidden="true">
-                <div class="mantle-wreath">
-                  <span class="wreath-bow"></span>
-                </div>
-              </div>
-
-              <!-- Mantlepiece Decor (Candles & Candy Canes — no stockings) -->
-              <div class="mantle-decor" aria-hidden="true">
-                <div class="mantle-candycane mantle-candycane--l"></div>
-                <div class="mantle-candle mantle-candle--1"><span class="candle-flame"></span></div>
-                <div class="mantle-candle mantle-candle--2"><span class="candle-flame"></span></div>
-                <div class="mantle-candycane mantle-candycane--r"></div>
-              </div>
-
-              <div class="mantle-shelf">
-                <div class="mantle-garland" aria-hidden="true"></div>
-              </div>
-
-              <div class="fireplace-body">
-                <div class="fireplace-lintel" aria-hidden="true"></div>
-                <button type="button" class="firebox" id="firebox-btn" aria-label="Toggle extra fireplace glow">
-                  <span class="fire-glow"></span>
-                  <span class="pixel-flame" id="pixel-flame" aria-hidden="true"></span>
-                  <span class="ember ember--1"></span>
-                  <span class="ember ember--2"></span>
-                  <span class="ember ember--3"></span>
-                  <span class="fire-logs"></span>
-                </button>
-              </div>
-              <div class="fireplace-hearth"></div>
-            </div>
+            <button
+              type="button"
+              class="room-fireplace"
+              id="fireplace-btn"
+              aria-label="Toggle extra fireplace glow"
+            >
+              <span class="fireplace-glow" aria-hidden="true"></span>
+              <span class="fireplace-sprite" id="fireplace-sprite" aria-hidden="true"></span>
+            </button>
 
             <!-- Cozy Woven Rug -->
             <div class="cozy-rug" aria-hidden="true">

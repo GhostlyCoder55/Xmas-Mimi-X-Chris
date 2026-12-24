@@ -15,8 +15,8 @@ export function initScene(presents, onGiftSound) {
   const couponBackNote = document.getElementById("coupon-back-note");
   const couponClose = document.getElementById("coupon-close");
   const livingRoom = document.getElementById("living-room");
-  const fireboxBtn = document.getElementById("firebox-btn");
-  const pixelFlame = document.getElementById("pixel-flame");
+  const fireplaceBtn = document.getElementById("fireplace-btn");
+  const fireplaceSprite = document.getElementById("fireplace-sprite");
 
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   let activePresentBtn = null;
@@ -44,10 +44,18 @@ export function initScene(presents, onGiftSound) {
       btn.className = `present-box present-box--${gift.style || "burgundy"}`;
       btn.setAttribute("aria-label", `Open ${gift.label || `Christmas present ${index + 1}`}`);
       btn.innerHTML = `
-        <span class="present-box__bow" aria-hidden="true"></span>
-        <span class="present-box__lid" aria-hidden="true"></span>
-        <span class="present-box__ribbon-v" aria-hidden="true"></span>
-        <span class="present-box__ribbon-h" aria-hidden="true"></span>
+        <span class="present-box__glow" aria-hidden="true"></span>
+        <span class="present-box__sparkles" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="present-box__interior" aria-hidden="true"></span>
+        <span class="present-box__body" aria-hidden="true">
+          <span class="present-box__ribbon-v"></span>
+          <span class="present-box__ribbon-h"></span>
+          <span class="present-box__lid-shadow"></span>
+        </span>
+        <span class="present-box__lid" aria-hidden="true">
+          <span class="present-box__lid-ribbon"></span>
+          <span class="present-box__bow"></span>
+        </span>
         <span class="present-box__tag">${gift.tag || "Open"}</span>
       `;
 
@@ -119,34 +127,31 @@ export function initScene(presents, onGiftSound) {
     couponClose.addEventListener("click", closeDrawer);
   }
 
-  // 8-frame pixel-art chimney fire animation loop (frames 0..7 in 800% sprite sheet)
-  if (pixelFlame) {
-    const cozyLoop = [2, 3, 4, 5, 6, 7, 6, 5, 4, 3];
-    const boostLoop = [4, 5, 6, 7, 6, 7, 5, 6];
-    let step = 0;
+  // 4-frame pixel-art fireplace sprite sheet animation (frames 0..3 in 400% sheet)
+  if (fireplaceSprite) {
+    const frameCount = 4;
+    let frame = 0;
 
-    const setFlameFrame = (frameIdx) => {
-      const pct = (frameIdx / 7) * 100;
-      pixelFlame.style.backgroundPosition = `${pct}% 0%`;
+    const setFireplaceFrame = (frameIdx) => {
+      const pct = (frameIdx / (frameCount - 1)) * 100;
+      fireplaceSprite.style.backgroundPosition = `${pct}% 0%`;
     };
 
     if (reducedMotion) {
-      setFlameFrame(5);
+      setFireplaceFrame(0);
     } else {
-      setFlameFrame(cozyLoop[0]);
+      setFireplaceFrame(0);
       window.setInterval(() => {
         if (document.hidden) return;
-        const isBoosted = livingRoom?.classList.contains("is-cozy-boost");
-        const seq = isBoosted ? boostLoop : cozyLoop;
-        setFlameFrame(seq[step % seq.length]);
-        step += 1;
-      }, 130);
+        frame = (frame + 1) % frameCount;
+        setFireplaceFrame(frame);
+      }, 170);
     }
   }
 
-  // Interactive Fireplace Glow & Roaring Flame Toggle
-  if (fireboxBtn && livingRoom) {
-    fireboxBtn.addEventListener("click", () => {
+  // Interactive Fireplace Glow Toggle
+  if (fireplaceBtn && livingRoom) {
+    fireplaceBtn.addEventListener("click", () => {
       livingRoom.classList.toggle("is-cozy-boost");
       if (onGiftSound) onGiftSound();
     });
